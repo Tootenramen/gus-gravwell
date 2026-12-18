@@ -1,3 +1,5 @@
+<p align="center"><a href="#quick-start-about-15-minutes-with-a-new-gravwell"><img src="docs/hero.png" alt="GUS Gravwell: See it. Ask it. Automate it." width="100%"></a></p>
+
 # GUS Gravwell
 
 A concept redesign of the Gravwell web app, built as a proof of concept. It runs on top of **your own** Gravwell instance through Gravwell's public API: search, cases, dashboards, an automation designer and a plain-language assistant, in one calm interface.

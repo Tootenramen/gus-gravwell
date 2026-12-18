@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up GUS Gravwell with your own Community license</title>
+<style>/*FONTS*/
+:root{--bg:#1a0f2b;--paper:#fff;--paper2:#ece6f8;--paper3:#b9abd3;--rule:rgba(255,255,255,.14);--rule2:rgba(255,255,255,.28);--acid:#ffd166;--steel:#b69cf5;--ember:#ff7a8a;--ok:#58d68d;--glass:rgba(255,255,255,.085);--glass2:rgba(34,18,58,.62);--mono:"Martian Mono Variable",ui-monospace,Consolas,monospace;--disp:"Anybody Variable","Arial Narrow",sans-serif;--sans:"Instrument Sans Variable","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{background:radial-gradient(120% 90% at 70% -10%,#4a2a86 0,#2a1747 45%,#1a0f2b 100%) fixed;color:var(--paper);font:400 17px/1.55 var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:var(--acid)}
+canvas#sky{position:fixed;inset:0;z-index:0}
+.shell{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:clamp(200px,18vw,270px) minmax(0,1fr);gap:20px;padding:20px 20px 110px}
+.rail{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.brand{font:800 22px var(--disp);letter-spacing:-.01em;text-transform:uppercase;padding:6px 8px 14px}.brand sup{font:700 10px var(--sans);color:var(--acid);margin-left:3px}
+.rail small{padding:0 8px 6px;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--paper3)}
+.st{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--glass2);border:1px solid var(--rule);text-align:left;transition:.25s var(--ease)}.st:hover{border-color:var(--rule2)}
+.st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--sans);font-style:normal;background:rgba(255,255,255,.12);flex:none}
+.st b{font:600 15px var(--sans)}.st span{display:block;font-size:12.5px;color:var(--paper3)}
+.st.on{border-color:var(--acid);background:rgba(255,255,255,.14)}.st.on i{background:var(--acid);color:#2a1744}.st.done i{background:var(--ok);color:#10331f}
+.stage{position:relative;border-radius:32px;border:1px solid var(--rule);background:var(--glass2);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px);box-shadow:0 30px 80px rgba(10,4,26,.5),inset 0 1px 0 rgba(255,255,255,.15);overflow:auto;padding:clamp(24px,4vw,56px)}
+.slide{display:none;max-width:980px;animation:in .6s var(--ease)}.slide.on{display:block}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.k{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:10px}
+h1{font:800 clamp(44px,7.5vw,104px)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.02em;color:var(--acid);margin-bottom:18px}
+h2{font:700 clamp(28px,3.6vw,46px)/1.05 var(--sans);letter-spacing:-.03em;margin-bottom:14px}
+p.lead{font-size:clamp(18px,1.6vw,22px);color:var(--paper2);max-width:60ch;margin-bottom:22px}
+.card{padding:18px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--rule);margin:14px 0}.card h3{font:700 16px var(--sans);margin-bottom:6px}.card p,.card li{color:var(--paper2);font-size:15.5px}.card ul{padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.code{position:relative;margin:10px 0;border-radius:16px;background:rgba(10,5,22,.75);border:1px solid var(--rule);padding:14px 56px 14px 16px;font:500 13.5px/1.6 var(--mono);color:#ffe9b0;overflow-x:auto;white-space:pre}
+.code button{position:absolute;right:10px;top:10px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.14);font:600 12px var(--sans);color:#fff}.code button:hover{background:var(--acid);color:#2a1744}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid var(--rule2);font:700 15px var(--sans);transition:.25s var(--ease)}.btn:hover{transform:translateY(-2px);border-color:#fff}
+.btn.pri{background:var(--acid);color:#2a1744;border-color:var(--acid)}.btn[disabled]{opacity:.4;pointer-events:none}
+.tabs{display:inline-flex;padding:4px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid var(--rule);margin:6px 0 4px}.tabs button{padding:8px 16px;border-radius:10px;font:600 14px var(--sans);color:var(--paper2)}.tabs button.on{background:rgba(255,255,255,.22);color:#fff}
+.pane{display:none}.pane.on{display:block}
+input.f{width:100%;max-width:520px;height:50px;padding:0 20px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--rule2);color:#fff;font:500 17px var(--sans)}input.f:focus{outline:2px solid var(--acid)}
+.res{margin-top:14px;padding:14px 18px;border-radius:18px;font-size:16px;display:none}.res.ok{display:block;background:rgba(88,214,141,.14);border:1px solid var(--ok)}.res.bad{display:block;background:rgba(255,122,138,.14);border:1px solid var(--ember)}
+.nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:99px;background:rgba(60,34,100,.75);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid var(--rule2);box-shadow:0 20px 60px rgba(10,4,26,.5)}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}.dots i.on{background:var(--acid);width:26px;border-radius:9px}.dots i.done{background:var(--ok)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,209,102,.16);color:var(--acid);font:700 12px var(--sans)}
+.disc{font-size:13px;color:var(--paper3);margin-top:26px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.rail{display:none}body{overflow:auto}}
+</style></head><body><canvas id="sky"></canvas>
+<div class="shell"><aside class="rail" id="rail"><div class="brand">Gravwell<sup>GUS</sup></div><small>Your launch checklist</small></aside>
+<main class="stage" id="stage">
+
+<section class="slide" data-t="Welcome" data-s="2 minutes to read">
+<div class="k">Setup guide</div><h1>Bring your<br>own Gravwell.</h1>
+<p class="lead">This walks you from nothing to the GUS Gravwell redesign running on <b>your own</b> free Community Edition license. Nothing is uploaded anywhere. The app talks only to the Gravwell you install.</p>
+<div class="grid"><div class="card"><span class="tag">Step 1</span><h3>Get a license</h3><p>Free Community Edition, commercial use allowed.</p></div><div class="card"><span class="tag">Step 2</span><h3>Install Gravwell</h3><p>Docker or a Linux package, about 10 minutes.</p></div><div class="card"><span class="tag">Step 3</span><h3>Connect this app</h3><p>One address, one test button, then you are in.</p></div></div>
+<p class="disc">GUS Gravwell is an unofficial concept redesign built by Gustavo as a proof of concept. It is not made by, endorsed by or affiliated with Gravwell. It uses Gravwell's public API with your own login.</p></section>
+
+<section class="slide" data-t="Get your license" data-s="free, 2 minutes">
+<div class="k">Step 1</div><h2>Get a Community Edition license</h2>
+<p class="lead">Gravwell offers a free Community Edition that includes commercial use. You register once and receive a license file by email.</p>
+<div class="card"><h3>What you need</h3><ul><li>An email address you can read</li><li>A machine to host Gravwell: a Linux server or VM, or any computer that can run Docker</li><li>About 4 GB of RAM and some disk space for a trial</li></ul></div>
+<a class="btn pri" href="https://www.gravwell.io/download" target="_blank" rel="noopener">Open Gravwell's download page ↗</a>
+<div class="card"><h3>Good to know</h3><p>Community Edition is rate limited per day (Gravwell states the current limit on that page). There is also a smaller free tier that starts without a license file, but for a real trial register for the license so you keep every feature this app uses.</p></div></section>
+
+<section class="slide" data-t="Install Gravwell" data-s="about 10 minutes">
+<div class="k">Step 2</div><h2>Install Gravwell</h2>
+<p class="lead">Pick the way you like. Gravwell's own instructions are always the source of truth, so we link them and keep the commands here simple.</p>
+<div class="tabs" id="t2"><button class="on" data-p="p-deb">Linux installer</button><button data-p="p-dock">Docker</button><button data-p="p-vm">A VM (Hyper-V, VMware)</button></div>
+<div class="pane on" id="p-deb"><div class="card"><h3>Debian or Ubuntu</h3><p>Download the installer from the page in step 1, then run it with sudo. It installs the web server, the search engine and the ingester.</p></div>
+<div class="code"><button data-c>Copy</button>sudo bash gravwell_installer_*.sh</div>
+<a href="https://docs.gravwell.io/quickstart/quickstart.html" target="_blank" rel="noopener">Gravwell Quick Start ↗</a></div>
+<div class="pane" id="p-dock"><div class="card"><h3>Docker</h3><p>Gravwell publishes images and a guide with the exact compose file for the current release. Follow it, then come back.</p></div>
+<a href="https://docs.gravwell.io/configuration/docker.html" target="_blank" rel="noopener">Gravwell Docker guide ↗</a></div>
+<div class="pane" id="p-vm"><div class="card"><h3>Virtual machine</h3><p>Create an Ubuntu Server VM with a bridged or internal network that your computer can reach, then use the Linux installer inside it. Note the VM's IP address (run <b>ip a</b>). You will type it in step 5.</p></div></div>
+<div class="card"><h3>Check it worked</h3><p>Open <b>http://YOUR-ADDRESS</b> in a browser. You should see Gravwell's own login page.</p></div></section>
+
+<section class="slide" data-t="Activate and add data" data-s="5 minutes">
+<div class="k">Step 3 and 4</div><h2>Log in once, add the license, add some logs</h2>
+<div class="card"><h3>1. Set up the admin account</h3><p>On first visit Gravwell asks you to sign in or set a password for the <b>admin</b> user. Write it down. You will use it in this app.</p></div>
+<div class="card"><h3>2. Upload your license</h3><p>If Gravwell asks for it, upload the license file from your email in the web UI. The license screen shows your limits and expiry.</p></div>
+<div class="card"><h3>3. Get data in</h3><p>This app needs logs to show anything. Fastest way: open Gravwell's <b>Kits</b> page and install one for the logs you have (for example Linux or SSH authentication). Or follow Gravwell's ingest guide for syslog or files. The demo story in this app uses an SSH login log under the tag <b>linux-auth</b>.</p></div>
+<a href="https://docs.gravwell.io/license/license.html" target="_blank" rel="noopener">Gravwell license docs ↗</a></section>
+
+<section class="slide" data-t="Run this app" data-s="2 minutes">
+<div class="k">Step 5</div><h2>Run the redesign</h2>
+<p class="lead">You need <b>Node.js 18 or newer</b> (a free download from nodejs.org). That is the only requirement. There is nothing to compile.</p>
+<div class="tabs" id="t5"><button class="on" data-p="r-win">Windows</button><button data-p="r-mac">Mac / Linux</button></div>
+<div class="pane on" id="r-win"><div class="code"><button data-c>Copy</button>git clone https://github.com/Tootenramen/gus-gravwell.git
+cd gus-gravwell
+.\start.ps1 <span id="a1">192.168.1.20</span></div></div>
+<div class="pane" id="r-mac"><div class="code"><button data-c>Copy</button>git clone https://github.com/Tootenramen/gus-gravwell.git
+cd gus-gravwell
+./start.sh <span id="a2">192.168.1.20</span></div></div>
+<p>Your Gravwell address goes after the script name. Type it below and the commands update. Use <b>https://</b> in front if your Gravwell uses a secure address.</p>
+<input class="f" id="addr" placeholder="Your Gravwell address, e.g. 192.168.1.20" spellcheck="false" autocomplete="off"></section>
+
+<section class="slide" data-t="Connect and test" data-s="30 seconds">
+<div class="k">Step 6</div><h2>Test the connection</h2>
+<p class="lead">If you opened this guide from the running app (at <b>127.0.0.1:8480/setup</b>) this button checks your Gravwell for real.</p>
+<input class="f" id="addr2" placeholder="Your Gravwell address" spellcheck="false" autocomplete="off">
+<div style="margin:16px 0;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="test">Test connection</button><button class="btn pri" id="go" disabled>Use it and open the app →</button></div>
+<div class="res" id="res"></div>
+<div class="card"><h3>If it fails</h3><ul><li><b>Connection refused:</b> Gravwell is not running on that address or port, or a firewall is blocking it.</li><li><b>No answer:</b> wrong IP, or your computer cannot reach the VM's network.</li><li><b>Secure address:</b> put https:// in front.</li></ul></div></section>
+
+<section class="slide" data-t="You are in" data-s="that is it">
+<div class="k">Done</div><h1>Welcome<br>aboard.</h1>
+<p class="lead">Log in with the Gravwell user you created. Your token stays in your browser. The app only reads, searches and shows. Automation runs are dry runs by design.</p>
+<div class="grid"><div class="card"><h3>Try this first</h3><p>Open <b>Telescope</b> and ask "who got in?". Then open <b>Missions</b> and press Run on the log panel.</p></div><div class="card"><h3>Build an automation</h3><p>Open <b>Autopilot</b>, type what you want in "Tell the ship", then press <b>Simulate</b>.</p></div><div class="card"><h3>Stuck?</h3><p>Every step above has Gravwell's own docs linked. If the app cannot reach your Gravwell, run the connection test again.</p></div></div>
+<a class="btn pri" href="/" id="open">Open the app →</a></section>
+
+</main></div>
+<div class="nav"><button class="btn" id="back">← Back</button><div class="dots" id="dots"></div><button class="btn pri" id="next">Next →</button></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=$$(".slide"),rail=$("#rail"),dots=$("#dots");let i=+(localStorage.gusSetup||0),maxi=+(localStorage.gusSetupMax||0);
+S.forEach((s,n)=>{const b=document.createElement("button");b.className="st";b.innerHTML=`<i>${n+1}</i><div><b>${s.dataset.t}</b><span>${s.dataset.s}</span></div>`;b.onclick=()=>go(n);rail.appendChild(b);dots.appendChild(document.createElement("i"))});
+function go(n){i=Math.max(0,Math.min(S.length-1,n));maxi=Math.max(maxi,i);localStorage.gusSetup=i;localStorage.gusSetupMax=maxi;S.forEach((s,k)=>s.classList.toggle("on",k===i));$$(".st").forEach((b,k)=>{b.classList.toggle("on",k===i);b.classList.toggle("done",k<i)});$$("#dots i").forEach((d,k)=>{d.classList.toggle("on",k===i);d.classList.toggle("done",k<i)});$("#back").style.visibility=i?"visible":"hidden";$("#next").style.visibility=i<S.length-1?"visible":"hidden";$("#stage").scrollTop=0}
+$("#next").onclick=()=>go(i+1);$("#back").onclick=()=>go(i-1);addEventListener("keydown",e=>{if(/INPUT/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+$$(".tabs").forEach(t=>t.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...t.children].forEach(x=>x.classList.toggle("on",x===b));const par=t.parentElement;[...par.querySelectorAll(":scope>.pane")].forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
+$$("[data-c]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.parentElement.innerText.replace(/^Copy\n?/,"")).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)})});
+const addr=$("#addr"),addr2=$("#addr2");const sync=v=>{addr.value=addr2.value=v;$("#a1").textContent=$("#a2").textContent=v||"192.168.1.20";localStorage.gusAddr=v;$("#go").disabled=true;$("#res").className="res"};addr.oninput=()=>sync(addr.value);addr2.oninput=()=>sync(addr2.value);sync(localStorage.gusAddr||"");
+let tested="";$("#test").onclick=async()=>{const r=$("#res"),v=addr2.value.trim();if(!v){r.className="res bad";r.textContent="Type your Gravwell address first.";return}r.className="res ok";r.textContent="Checking…";try{const x=await (await fetch("/__test?target="+encodeURIComponent(v))).json();if(x.ok){const b=x.version&&x.version.Build,ver=b?[b.Major,b.Minor,b.Point].join("."):"";r.className="res ok";r.innerHTML="<b>Connected.</b> Gravwell answered at "+x.target+(ver?" (version "+ver+")":"")+".";tested=v;$("#go").disabled=false}else{r.className="res bad";r.textContent=x.error||"Gravwell answered, but not like a Gravwell server. Check the address and port."}}catch(e){r.className="res bad";r.textContent="This test only works when you opened the guide from the running app: http://127.0.0.1:8480/setup . Start the app first (step 5)."}};
+$("#go").onclick=async()=>{await fetch("/__set?target="+encodeURIComponent(tested));location.href="/"};
+// sky
+const c=$("#sky"),x=c.getContext("2d");let st=[];const R=()=>{c.width=innerWidth;c.height=innerHeight;st=Array.from({length:Math.round(innerWidth*innerHeight/9000)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.2,p:Math.random()*6}))};R();addEventListener("resize",R);
+(function f(t){x.clearRect(0,0,c.width,c.height);st.forEach(s=>{x.globalAlpha=.35+.35*Math.sin(t/1400+s.p);x.fillStyle="#fff";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(f)})(0);
+go(i);
+</script></body></html>

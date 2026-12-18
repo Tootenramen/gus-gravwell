@@ -1,0 +1,1 @@
+GUS Gravwell is an independent concept project. "Gravwell" is a trademark of its owner. This project is not affiliated with, sponsored by or endorsed by Gravwell, Inc. It talks to a Gravwell instance that you install and license yourself.

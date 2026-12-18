@@ -1,0 +1,52 @@
+.certs{max-width:900px}
+.certs .ck{color:var(--paper3);margin:2px 0 6px}
+.certs .cp{line-height:1.6;margin:10px 0;color:var(--paper)}
+.certs .chd{margin:22px 0 6px;font:700 17px/1.2 var(--disp);letter-spacing:.02em}
+.certs .cl{margin:8px 0 8px 20px;line-height:1.6}
+.certs .cc{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.35);font:12px/1.5 "Martian Mono Variable",monospace;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+.certs .ctry,.certs .ctake{margin:18px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.certs .ctry{border-color:rgba(95,217,208,.45)}
+.certs .cact{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.certs .btn[disabled]{opacity:.4;pointer-events:none}
+.certs .cback{display:inline-block;margin-bottom:10px;color:var(--paper2);cursor:pointer}
+.certs .cstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.certs .cstats div{padding:12px;border-radius:12px;background:rgba(255,255,255,.06);text-align:center}
+.certs .cstats b{display:block;font:800 26px/1 var(--disp)}
+.certs .cstats span{font-size:12px;color:var(--paper2)}
+.certs .cbar{height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.certs .cbar i{display:block;height:100%;background:linear-gradient(90deg,#b69cf5,#ffd166)}
+.certs .cdom{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.certs .cdom h4{margin:0 0 8px;font-size:14px}
+.certs .cdom h4 small{margin-left:8px;color:var(--paper3);font-weight:400}
+.certs .clesson{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.certs .clesson:hover{background:rgba(255,255,255,.07)}
+.certs .clesson i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);font-style:normal;font-size:12px}
+.certs .clesson.done i{background:#5fd9d0;color:#111}
+.certs .clesson span{flex:1}
+.certs .clesson small{color:var(--paper3)}
+.certs .cat{display:grid;gap:2px;margin:10px 0}
+.certs .cexh{display:flex;justify-content:space-between;margin-bottom:6px}
+.certs .ctimer b{font-size:18px;color:var(--acid)}
+.certs .cq{margin:8px 0 14px;font:700 22px/1.3 var(--disp);font-stretch:80%}
+.certs .copts{display:grid;gap:8px}
+.certs .copt{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer}
+.certs .copt:hover{border-color:rgba(255,255,255,.35)}
+.certs .copt.on{border-color:var(--acid);background:rgba(255,209,102,.12)}
+.certs .copt input{display:none}
+.certs .copt i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);font-style:normal;font-weight:700}
+.certs .cnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.certs .cn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.16);cursor:pointer;font-size:12px}
+.certs .cn.ans{background:rgba(95,217,208,.25)}
+.certs .cn.flag{outline:2px solid #ff7a8a}
+.certs .cn.on{border-color:var(--acid);box-shadow:0 0 0 2px rgba(255,209,102,.4)}
+.certs .cdr{display:grid;grid-template-columns:240px 1fr 60px;gap:12px;align-items:center;padding:8px 14px}
+.certs .cmiss{display:grid;gap:4px;padding:12px 14px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.05)}
+.certs .ctask{display:grid;gap:6px;margin:14px 0}
+.certs textarea,.certs .cname{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:inherit;font:inherit}
+.certs .cert{margin:16px 0;padding:6px;border-radius:18px;background:linear-gradient(120deg,#ffd166,#b69cf5)}
+.certs .cert-in{padding:34px;border-radius:14px;background:#1a0f2b;text-align:center;display:grid;gap:10px}
+.certs .cert-in h2{margin:0;font:800 34px/1.05 var(--disp);font-stretch:66%;text-transform:uppercase}
+.certs .cname{text-align:center;font:700 26px/1.2 var(--disp);max-width:420px;margin:0 auto}
+@media print{body *{visibility:hidden}.certs .cert,.certs .cert *{visibility:visible}.certs .cert{position:fixed;inset:0;margin:auto;height:60vh}}
+.certs h2,.certs h3,.certs h4{padding:0!important;min-height:0!important;height:auto!important;display:block;border:0;background:none}
+.certs .cert-in h2{padding:0!important}

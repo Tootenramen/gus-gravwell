@@ -1,0 +1,17 @@
+{"version":"5.10.4","codename":"Ron Nagle","dashboards":[{"n":"CTF - SSH Intrusion, April 2","d":"SSH auth.log intrusion hunt: 424 events, 418 failed, 6 accepted; password login for bob.johnson from Moscow at 13:07:55."}],
+"library":[
+{"n":"CTF Q1 - Total April entries","d":"How many auth.log lines were ingested (expect 424)","q":"tag=linux-auth count"},
+{"n":"CTF Q2 - Failed logins","d":"Failed password attempts (expect 418)","q":"tag=linux-auth grep \"Failed password\" | count"},
+{"n":"CTF Q3 - Successful logins","d":"Accepted logins (expect 6)","q":"tag=linux-auth grep \"Accepted \" | count"},
+{"n":"CTF Q4 - Successful logins by user (chart)","d":"Who logged in successfully","q":"tag=linux-auth grep \"Accepted \" | regex \"Accepted (?P<method>\\S+) for (?P<user>\\S+) from (?P<ip>\\S+)\" | count by user | chart count by user"},
+{"n":"CTF Q5 - Map of all attempts (point map)","d":"Where every attempt came from; use Point map renderer","q":"tag=linux-auth regex \"(Failed|Accepted) \\S+ for (invalid user )?(?P<user>\\S+) from (?P<ip>\\S+)\" | geoip ip.Location"},
+{"n":"CTF Q6 - Successes by account and method (stack graph)","d":"Key vs password per account","q":"tag=linux-auth grep \"Accepted \" | regex \"Accepted (?P<method>\\S+) for (?P<user>\\S+) from (?P<ip>\\S+)\" | stackgraph user method"},
+{"n":"CTF Q7a - Top failing IPs","d":"Brute-force sources","q":"tag=linux-auth grep \"Failed password\" | regex \"from (?P<ip>\\S+) port\" | count by ip | sort by count desc"},
+{"n":"CTF Q7b - All successful logins","d":"Did any attacker IP succeed?","q":"tag=linux-auth grep \"Accepted \" | regex \"Accepted (?P<method>\\S+) for (?P<user>\\S+) from (?P<ip>\\S+)\" | table TIMESTAMP user ip method"},
+{"n":"CTF Q7c - Moscow pivot 37.204.31.33","d":"Everything from the suspect IP","q":"tag=linux-auth grep \"37.204.31.33\" | table TIMESTAMP DATA"},
+{"n":"CTF Extra - Failed attempts by account and IP","d":"Which accounts each source targeted","q":"tag=linux-auth grep \"Failed password\" | regex \"Failed password for (?:invalid user )?(?P<user>\\S+) from (?P<ip>\\S+)\" | count by user ip"},
+{"n":"CTF Extra - Country and city of every source","d":"Geo enrichment (Network Enrichment kit)","q":"tag=linux-auth regex \"(?P<result>Failed|Accepted) (?P<method>\\S+) for (?:invalid user )?(?P<user>\\S+) from (?P<ip>\\S+)\" | geoip ip.Country ip.City | count by Country City"},
+{"n":"CTF Extra - Password logins (detection idea)","d":"Alert candidate: any password login for key-only users","q":"tag=linux-auth grep \"Accepted password\" | regex \"Accepted (?P<method>\\S+) for (?P<user>\\S+) from (?P<ip>\\S+)\" | table TIMESTAMP user ip method"}],
+"scheduled":[{"n":"CTF Alert - Password login for key-only account","s":"*/5 * * * *","d":"Detects any SSH Accepted password login (Bob and Frank normally use keys). Would have caught the Apr 2 13:07:55 compromise.","q":"tag=linux-auth grep \"Accepted password\" | regex \"Accepted (?P<method>\\S+) for (?P<user>\\S+) from (?P<ip>\\S+)\" | table TIMESTAMP user ip method"}],
+"playbooks":["Network Enrichment Kit Overview"],"kits":["Network enrichment"],"tags":["default","ipfix","netflow","zeekconn","gravwell","linux-auth"],
+"resources":["asn_db_v6","ip_protocols","mac_prefixes","maxmind","asn_db","dns_types","ieee_802","network_services"],"files":["cover.jpg","markus-spiske-iar-afB0QQw-unsplash.jpg"],"users":["admin"]}

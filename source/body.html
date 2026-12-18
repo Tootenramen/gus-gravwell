@@ -1,0 +1,71 @@
+/*BOOT*/
+<canvas id="stage"></canvas>
+<div id="frame"></div>
+<header class="hud">
+  <a class="brand" href="#/home"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#fff" stroke-width="1.4" opacity=".4"/><path d="M12 3.6A8.4 8.4 0 0 1 20.4 12" stroke="#ffb814" stroke-width="1.4"/><circle cx="12" cy="12" r="5.6" stroke="#fff" stroke-width=".8" opacity=".5"/><rect x="11.15" y="1.2" width="1.7" height="6" fill="#ffb814"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg><span class="w">Gravwell<sup>GUS</sup></span></a>
+  <button class="tsearch" id="gs" aria-label="Search all of Gravwell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Search Gravwell, or ask a question</span><kbd>Ctrl K</kbd></button>
+  <div class="tools" id="tools">
+    <button class="tb" data-p="notif" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><u>3</u></button>
+    <button class="tb" data-p="inbox" aria-label="Inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></svg><u>2</u></button>
+    <button class="tb" data-p="set" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button>
+    <button class="av" data-p="user" aria-label="Account">G</button>
+  </div>
+  <div class="count mono"><b id="cn">01</b><span>/06</span><span class="nm" id="cname">The mission</span><span class="dash" id="cdash"></span></div>
+  <button class="motion mono" id="motion" role="switch" aria-checked="true"><span>Motion</span><span class="sw"></span><b id="mlab">Full</b></button>
+</header>
+<aside id="rail"><div class="rh">Open windows</div><div id="wins"></div></aside>
+<aside id="util"><div class="uh" id="uh"></div>
+  <div class="u" id="u-misc"></div>
+  <div class="u" id="u-case" hidden><div class="panel br" id="casemeta"><i></i><b></b></div></div>
+  <div class="u" id="u-evid" hidden><div class="panel br evp" id="evp"><i></i><b></b></div></div>
+  <div class="u" id="u-auto" hidden><aside class="insp" id="insp"></aside></div>
+</aside>
+<main id="app">
+<section class="v" id="v-home"></section>
+<section class="v" id="v-cases">
+  <h2 class="vh">What happened.<em>What we saw.</em></h2>
+  <div class="abs" style="left:22px;bottom:18px;width:min(470px,46%)"><div class="mono" style="color:var(--paper3);margin-bottom:8px">Cases <span style="margin-left:10px;color:var(--acid)">3 open</span></div><div class="rows" id="caselist"></div></div>
+  <div class="abs" style="right:22px;bottom:18px;width:min(360px,32%)"><p id="cases-p" style="font-size:16px;line-height:1.4;color:var(--paper)"></p><p style="margin-top:16px"><a class="btn pri" id="opencase" href="#/case">Open this case</a></p></div>
+  <div class="br tcur" id="tcur"><i></i><b></b><span class="mono" style="color:var(--acid)" id="tc1"></span><div class="mono" id="tc2" style="margin-top:6px;color:var(--paper2);line-height:1.8"></div></div>
+</section>
+<section class="v" id="v-case">
+  <div class="abs" style="left:22px;top:18px;width:min(380px,40%)">
+    <div class="mono" style="color:var(--paper2);padding-bottom:10px;border-bottom:1px solid var(--rule)" id="casehead">The path, in four steps</div>
+    <div class="steps4" id="steps4"></div>
+  </div>
+  <div class="card3" id="card3"></div>
+</section>
+<section class="v" id="v-evid">
+  <div class="abs" style="left:22px;top:18px"><div class="fl mono" id="evfl"></div>
+    <div class="nav2 mono" style="margin-top:18px;color:var(--paper3)"><button class="btn sm" id="evprev">&#9650; Earlier</button><button class="btn sm" id="evnext">&#9660; Later</button><span id="evpos"></span></div>
+    <div class="mono" style="margin-top:14px;color:var(--paper3)">Scroll, click arrows, or use the up and down keys</div></div>
+</section>
+<section class="v" id="v-auto" style="padding:12px">
+  <div class="auto" style="height:100%">
+    <div class="atop">
+      <input id="fname" value="Contain a compromised account" spellcheck="false" aria-label="Automation name">
+      <span class="pill p-med" id="fstate">Draft</span>
+      <div class="gen"><span class="mono" style="color:var(--acid)">Describe it</span><input id="gen" placeholder="When a key-only user logs in by password, ask me, disable the account, block the IP and tell #soc" spellcheck="false"></div>
+      <span class="sp"></span>
+      <label class="mono" style="color:var(--paper3);display:flex;gap:8px;align-items:center">Test on <select id="tcase" style="background:#2a1744;color:#fff;border:1px solid var(--rule2);padding:8px;border-radius:10px"></select></label>
+      <button class="btn" id="bt-run">Run test</button><button class="btn" id="bt-back">Backtest</button><button class="btn pri" id="bt-pub">Publish</button>
+    </div>
+    <aside class="pal" id="pal"></aside>
+    <div class="cvs" id="cvs"><div class="in" id="cin"><svg id="edges"></svg></div></div>
+    <div class="runlog" id="runlog"><div class="mono" style="color:var(--paper3)">Run log. Press Run test to execute this flow against the selected case. Everything is a dry run: nothing leaves this page.</div></div>
+  </div>
+</section>
+<section class="v" id="v-search" style="overflow:auto">
+  <h2 class="vh" style="font-size:clamp(36px,5vw,84px)">Ask<em>anything.</em></h2>
+  <div class="ask"><span class="mono" style="color:var(--acid)">Ask</span><input id="ask" placeholder="who got in?" autocomplete="off" spellcheck="false"></div>
+  <div class="why" id="why"><span class="mono">Try</span>Plain words or a query. I show what I understood and fix typos.</div>
+  <div class="chips mono" id="chips"></div>
+  <textarea class="q" id="q" rows="2" spellcheck="false"></textarea>
+  <div class="res" id="res"></div>
+</section>
+<section class="v" id="v-page"></section>
+</main>
+<div id="pop" hidden></div>
+<div id="launch"><input class="sb" id="lsb" placeholder="Search all of Gravwell, or ask a question" autocomplete="off" spellcheck="false"><div id="lbody"></div></div>
+<div class="toast mono" id="toast"></div>
+<div id="glass"></div><nav class="dock" id="rnav" aria-label="Gravwell"></nav><u id="rmark" style="display:none"></u>

@@ -6,6 +6,26 @@ A concept redesign of the Gravwell web app, built as a proof of concept. It runs
 
 > **Unofficial.** This is a personal concept by Gustavo. It is not made by, endorsed by or affiliated with Gravwell. Automations in this app are **dry runs**: they never change anything in your Gravwell.
 
+## See it work
+
+**The mission.** Open a case and the evidence is right there. Run the search yourself, assign it to you, write the note. Nothing to switch tabs for.
+
+![THE MISSION](docs/gifs/1-mission.gif)
+
+**Autopilot.** Describe the response in plain English and the flow builds itself. Press Simulate and it runs against the case, with a human approval gate before anything destructive.
+
+![AUTOPILOT](docs/gifs/2-autopilot.gif)
+
+**Ask ai.** Add a wait, add an AI triage step, explain the whole flow. The assistant changes the flow for you, and every change can be undone.
+
+![ASK AI](docs/gifs/3-ask-ai.gif)
+
+**The bridge.** One screen, one plain sentence about what matters today, and Logbot to answer follow-ups about the data.
+
+![THE BRIDGE](docs/gifs/4-bridge.gif)
+
+The [40-second ad](docs/video/gus-gravwell-ad.mp4) strings them together.
+
 ## Quick start (about 15 minutes with a new Gravwell)
 
 1. Install [Node.js 18+](https://nodejs.org) (the only requirement; there is nothing to build).

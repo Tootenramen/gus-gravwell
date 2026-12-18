@@ -16,7 +16,7 @@ A concept redesign of the Gravwell web app, built as a proof of concept. It runs
 
 ![AUTOPILOT](docs/gifs/2-autopilot.gif)
 
-**Ask ai.** Add a wait, add an AI triage step, explain the whole flow. The assistant changes the flow for you, and every change can be undone.
+**Ask AI.** Add a wait, add an AI triage step, explain the whole flow. The assistant changes the flow for you, and every change can be undone.
 
 ![ASK AI](docs/gifs/3-ask-ai.gif)
 
@@ -25,6 +25,16 @@ A concept redesign of the Gravwell web app, built as a proof of concept. It runs
 ![THE BRIDGE](docs/gifs/4-bridge.gif)
 
 The [40-second ad](docs/video/gus-gravwell-ad.mp4) strings them together.
+
+## Install in 3 steps
+
+```powershell
+git clone https://github.com/Tootenramen/gus-gravwell.git
+cd gus-gravwell
+.\start.cmd          # Windows: double-click it. Mac/Linux: ./start.sh
+```
+
+The setup guide opens in your browser and walks you through the rest. **Try it without Gravwell:** open `app/index.html` straight from the folder and it runs on built-in demo data.
 
 ## Quick start (about 15 minutes with a new Gravwell)
 

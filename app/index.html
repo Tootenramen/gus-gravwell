@@ -229,7 +229,7 @@ pre.ev{font:400 12px/1.7 var(--mono);font-stretch:90%;color:#dfe6f5;border-left:
 .certs{max-width:900px}
 .certs .ck{color:var(--paper3);margin:2px 0 6px}
 .certs .cp{line-height:1.6;margin:10px 0;color:var(--paper)}
-.certs .chd{margin:22px 0 6px;font:700 17px/1.2 var(--disp);letter-spacing:.02em}
+.certs .ch{margin:22px 0 6px;font:700 17px/1.2 var(--disp);letter-spacing:.02em}
 .certs .cl{margin:8px 0 8px 20px;line-height:1.6}
 .certs .cc{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.35);font:12px/1.5 "Martian Mono Variable",monospace;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
 .certs .ctry,.certs .ctake{margin:18px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
@@ -982,7 +982,7 @@ const cdone = (c) => cpassed(c.id) && cget(c.id).capstone && cget(c.id).capstone
 const certId = (c) => (c.id === "analyst" ? "GWA" : "GWC") + "-" + (cget(c.id).passedAt ? new Date(cget(c.id).passedAt).toISOString().slice(2, 10).replace(/-/g, "") : "000000") + "-" + (cbest(c.id) | 0);
 
 function cblocks(b) {
-  return b.map((x) => x.h ? `<h3 class="chd">${esc(x.h)}</h3>` : x.p ? `<p class="cp">${esc(x.p)}</p>` : x.list ? `<ul class="cl">${x.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : x.code ? `<pre class="cc">${esc(x.code)}</pre>` : "").join("");
+  return b.map((x) => x.h ? `<h3 class="ch">${esc(x.h)}</h3>` : x.p ? `<p class="cp">${esc(x.p)}</p>` : x.list ? `<ul class="cl">${x.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : x.code ? `<pre class="cc">${esc(x.code)}</pre>` : "").join("");
 }
 function copenQ(q) { location.hash = "#/search"; setTimeout(() => { const e = $("#q"); if (e) e.value = q; const w = $("#why"); if (w) w.innerHTML = '<span class="mono">Opened</span>From a certification lesson. Press Ctrl+Enter to run.'; }, 150); }
 
@@ -1081,7 +1081,7 @@ function cResult(c) {
   cShell(`<a class="cback" data-home="1">← ${esc(c.title)}</a><h1>${R.pass ? "Passed" : "Not passed yet"}</h1><p class="sub">${R.timeout ? "Time ran out. " : ""}You scored ${R.right} of ${E.items.length} (${R.pct}%). The pass mark is ${c.passMark}%.</p>
   <div class="gl">${doms}</div>${weak.length ? `<p class="cp"><b>Revisit:</b> ${weak.map((d) => esc(d.name)).join(", ")}.</p>` : ""}
   <div class="cact">${R.pass ? '<button class="btn pri" data-cap="1">On to the capstone</button>' : '<button class="btn pri" data-exam="1">Retake with a new question set</button>'}<button class="btn" data-home="1">Back to lessons</button></div>
-  ${missed ? `<h3 class="chd">Questions you missed</h3>${missed}` : '<p class="cp">A perfect score. Nothing to review.</p>'}`);
+  ${missed ? `<h3 class="ch">Questions you missed</h3>${missed}` : '<p class="cp">A perfect score. Nothing to review.</p>'}`);
 }
 function cCap(c) {
   const st = cget(c.id), cp = c.capstone, prev = st.capstone, ans = (prev && prev.ans) || {};
